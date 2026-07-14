@@ -1,0 +1,7 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# Frontend dependencies and build artifacts
+frontend/node_modules/
+frontend/.next/
