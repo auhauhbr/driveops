@@ -4,6 +4,7 @@ import { Bell, ChevronDown, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ApiStatus } from "@/components/api-status";
 import { MobileMenu } from "./mobile-menu";
 import { pageTitles } from "./navigation";
 
@@ -22,6 +23,9 @@ export function Topbar() {
           </div>
         </div>
         <div className="flex items-center gap-1 sm:gap-2">
+          <div className="hidden border-r border-border pr-3 lg:block">
+            <ApiStatus compact />
+          </div>
           <label className="hidden h-10 w-56 items-center gap-2 border border-border bg-surface px-3 text-muted xl:flex">
             <Search aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.8} />
             <span className="sr-only">Buscar</span>

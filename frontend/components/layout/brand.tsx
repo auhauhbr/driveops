@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import driveOpsLogo from "@/public/driveops-logo.png";
+
 export function Brand() {
   return (
     <Link
@@ -9,11 +11,11 @@ export function Brand() {
       aria-label="DriveOps — ir para visão geral"
     >
       <Image
-        src="/driveops-logo.png"
-        alt=""
+        src={driveOpsLogo}
+        alt="Símbolo do DriveOps"
         width={48}
         height={48}
-        className="size-12 shrink-0 object-contain"
+        className="size-12 shrink-0 object-contain object-center"
         priority
       />
       <span>
