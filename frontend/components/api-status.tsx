@@ -4,7 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 
 import { getApiHealth } from "@/services/api/health";
 
-export function ApiStatus() {
+type ApiStatusProps = {
+  compact?: boolean;
+};
+
+export function ApiStatus({ compact = false }: ApiStatusProps) {
   const { isPending, isSuccess } = useQuery({
     queryKey: ["api-health"],
     queryFn: getApiHealth,
@@ -12,23 +16,23 @@ export function ApiStatus() {
 
   if (isPending) {
     return (
-      <p className="text-sm text-zinc-500" role="status">
-        Verificando API...
+      <p className="text-[11px] text-muted" role="status">
+        {compact ? "Conectando..." : "Verificando API..."}
       </p>
     );
   }
 
   return (
     <p
-      className={`inline-flex items-center gap-2 text-sm font-medium ${
-        isSuccess ? "text-emerald-700" : "text-red-700"
+      className={`inline-flex items-center gap-1.5 ${compact ? "text-[11px]" : "text-sm"} font-medium ${
+        isSuccess ? "text-success" : "text-danger"
       }`}
       role="status"
     >
       <span
         aria-hidden="true"
-        className={`size-2 rounded-full ${
-          isSuccess ? "bg-emerald-500" : "bg-red-500"
+        className={`size-1.5 rounded-full ${
+          isSuccess ? "bg-success" : "bg-danger"
         }`}
       />
       {isSuccess ? "API online" : "API indisponível"}
